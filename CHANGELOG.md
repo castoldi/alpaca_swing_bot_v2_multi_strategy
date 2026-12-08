@@ -344,6 +344,38 @@ _Changes landed but not yet released under a new version number go here._
   signals on the bot's own strategies (not just the index) before implementing a
   market-wide entry gate.
 
+## [0.30.0] - 2026-12-08
+
+### Removed
+- **Project shut down — recorded as a total failure, decommissioned at the
+  owner's direction (2026-12-08).** The live bot and dashboard were stopped and
+  disabled on the Oracle Linux host (`acc-server-1`):
+  `sudo systemctl disable --now alpaca-swing-bot alpaca-swing-dashboard`. Both
+  units are now `inactive`/`disabled` (verified: no `bot.py`/`run_dashboard`
+  processes, port 8004 free and not answering). The unit files remain in
+  `systemd/` and `/etc/systemd/system/`, so revival would be
+  `sudo systemctl enable --now alpaca-swing-bot alpaca-swing-dashboard` — not
+  recommended. Dashboard http://100.113.131.74:8004 is dead.
+- **Cron/timers: none existed to remove.** Checked the `opc` and root
+  crontabs, `/etc/cron.d`/`/etc/crontab` and the cron spool, and all systemd
+  timers — no alpaca-swing entries anywhere (this project ran purely as the
+  two systemd services). The Windows `AlpacaSwingBotKeepAlive` task was
+  already Disabled and stays that way.
+- **Firewall:** `8004/tcp` removed from the `internal` (Tailscale) zone,
+  runtime and permanent.
+- **Left behind, unmanaged:** one open paper position at shutdown — ARM
+  (trade 106, 6 shares, entered 2026-12-07, unrealized −$8.88 at the last bot
+  snapshot). Stopping the bot does not close broker positions; it stays open
+  on the paper account with nothing managing it. Close it manually in Alpaca
+  if unwanted.
+- **Final numbers behind the verdict:** last 30 days (2026-11-08 → 2026-12-08,
+  by exit date) realized **−$264.72** on 15 closed ensemble trades (6 wins /
+  9 losses, gross +$390.86 / −$655.58, profit factor 0.60; mark-to-market
+  −$265.30 including the open ARM). NVDA alone lost −$341.32 across 4 trades
+  and `protection_breached` exits accounted for −$257.02 of the loss. Code,
+  `dashboard/swing_bot_v2.db`, reports and research are retained untouched in
+  the repository for any post-mortem; nothing was deleted.
+
 ## [0.29.1] - 2026-10-23
 
 ### Changed
